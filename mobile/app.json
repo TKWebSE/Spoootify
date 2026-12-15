@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "Spoootify",
+    "slug": "spoootify",
+    "version": "0.1.0",
+    "ios": {
+      "bundleIdentifier": "com.tkwebse.spoootify"
+    },
+    "android": {
+      "package": "com.tkwebse.spoootify"
+    }
+  }
+}

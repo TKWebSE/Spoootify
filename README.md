@@ -1,10 +1,32 @@
 # Spoootify
 
-個人向けの音楽ライブラリ／プレイヤー（開発コードネーム）。現在は PC・スマホで表示できる UI の雛形だけがあります。
+個人向け音楽ライブラリの開発版です。PC の Web 版と Android・iOS アプリは同じ自作サンプル曲を使います。音声再生は #25 で実装予定です。
 
-採用技術と選定理由は [docs/tech-decision.md](docs/tech-decision.md) にあります（状態: 提案・承認待ち）。
+[技術選定の記録](docs/tech-decision.md)
 
-## 必要なもの
+## Android・iOS アプリ
+
+Node.js 24.3 以降の 24 系と npm を使います。リポジトリ直下から実行してください。共有データのため `mobile/` の隣に `src/` が必要です。
+
+```sh
+cd mobile
+npm ci
+npm run check
+npm test
+```
+
+| 環境 | 起動手順 |
+|---|---|
+| Android | Android Studio、JDK 17 以上、SDK Platform 36、Build Tools 36、NDK 27.1.12297006 を用意します。ANDROID_HOME を設定し、エミュレーターを起動するか USB デバッグを許可した端末を接続し、`npm run android` を実行します。 |
+| iOS | macOS で Xcode と CocoaPods を用意し、iPhone シミュレーターで `npm run ios` を実行します。実機の場合は Xcode の署名設定後に `npx expo run:ios --device` を使います。 |
+
+初回にネイティブプロジェクトが自動生成されます。動作確認の対象は Android 16（API 36）と iOS 18 以降です。最低対応バージョンは実機検証後に決めます。アプリ識別子は開発用の仮設定です。
+
+両方で「ライブラリ」に4曲が出ること、「お気に入り」で2曲に絞れること、Late Train Home を選ぶと下部が更新されることを確認してください。検索で該当曲がない場合は「条件をクリア」で戻れます。
+
+`npx expo export --platform android --platform ios` で両OSの JavaScript バンドルを検証できます。端末へのインストールと起動は別途確認します。
+
+## Web 版の準備（リポジトリ直下）
 
 - [Node.js](https://nodejs.org/) 20 以上（`node -v` で確認）
 - Web ブラウザ（Chrome / Edge / Firefox / Safari）
