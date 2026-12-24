@@ -1,0 +1,144 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 35% 0%, #1d4035, transparent 540px), #0c100f;
+  min-height: 100vh;
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+}
+#app {
+  width: min(960px, 92%);
+  margin: auto;
+  padding: 32px 0 max(50px, env(safe-area-inset-bottom));
+}
+header,
+.head,
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+header {
+  letter-spacing: 3px;
+  color: #98f4bb;
+  font-size: 14px;
+}
+small {
+  color: #a7bcb4;
+  font-size: 10px;
+}
+section {
+  display: flex;
+  gap: 5%;
+  align-items: center;
+  padding: 42px 0;
+}
+#art {
+  width: 33%;
+  aspect-ratio: 1;
+  border-radius: 7%;
+  background:
+    repeating-radial-gradient(
+      circle at 30% 67%,
+      transparent 0 7%,
+      #172629 7.3% 9.1%,
+      transparent 9.5% 11%
+    ),
+    linear-gradient(150deg, #ffe197, #f9815d 50%, #b94955);
+}
+.now {
+  flex: 1;
+  min-width: 0;
+}
+h1 {
+  font-size: clamp(28px, 5vw, 56px);
+  margin: 0;
+  overflow-wrap: anywhere;
+  letter-spacing: -0.04em;
+}
+h2 {
+  font-size: 22px;
+}
+p {
+  font-size: 13px;
+  color: #adbbb5;
+  line-height: 1.7;
+}
+#status {
+  color: #98f4bb;
+  font-weight: 700;
+}
+audio {
+  width: 100%;
+  margin: 8px 0 12px;
+}
+button,
+input {
+  font: inherit;
+  font-size: 14px;
+  color: inherit;
+  border: none;
+  background: #ffffff10;
+  padding: 12px 16px;
+  border-radius: 24px;
+  min-height: 44px;
+}
+button {
+  cursor: pointer;
+  font-weight: 600;
+}
+button:hover {
+  background: #ffffff25;
+}
+button[aria-pressed='true'],
+#add {
+  background: #98f4bb;
+  color: #10251b;
+}
+input,
+.track {
+  width: 100%;
+  text-align: left;
+  border-radius: 12px;
+}
+#list {
+  margin: 12px 0;
+}
+.track {
+  background: none;
+  padding: 17px;
+  overflow-wrap: anywhere;
+  font-size: 16px;
+}
+.track[aria-current='true'] {
+  color: #98f4bb;
+  background: #193128;
+}
+@media (max-width: 670px) {
+  section {
+    display: block;
+    padding: 24px 0;
+  }
+  #art {
+    width: min(48vw, 210px);
+    margin: auto;
+  }
+  .controls button {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .controls {
+    gap: 3px;
+  }
+  header {
+    font-size: 12px;
+  }
+  small {
+    letter-spacing: 1px;
+  }
+}
