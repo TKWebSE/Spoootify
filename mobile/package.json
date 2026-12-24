@@ -1,7 +1,7 @@
 {
   "name": "spoootify-mobile",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "main": "index.ts",
   "scripts": {
     "start": "expo start",
@@ -11,7 +11,12 @@
     "test": "jest --runInBand"
   },
   "dependencies": {
+    "@react-native-community/slider": "^5.2.0",
     "expo": "~57.0.9",
+    "expo-asset": "~57.0.22",
+    "expo-audio": "~57.0.5",
+    "expo-document-picker": "~57.0.3",
+    "expo-file-system": "~57.0.7",
     "react": "19.2.3",
     "react-native": "0.86.3",
     "react-native-safe-area-context": "~5.7.0"
