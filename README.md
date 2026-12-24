@@ -1,12 +1,10 @@
-# Spoootify
+# Spoootify 0.2.0
 
-個人向け音楽ライブラリの開発版です。PC の Web 版と Android・iOS アプリは同じ自作サンプル曲を使います。音声再生は #25 で実装予定です。
+自分のMP3を端末で聴くための試作プレイヤーです。手持ちのMP3を選んでください。
 
-[技術選定の記録](docs/tech-decision.md)
+## Android と iOS
 
-## Android・iOS アプリ
-
-Node.js 24.3 以降の 24 系と npm を使います。リポジトリ直下から実行してください。共有データのため `mobile/` の隣に `src/` が必要です。
+Node.js 24.3 以上の24系でリポジトリ直下から実行します。Windowsでは短いパスへの展開を推奨します。Windowsのパス長制限によりCMakeやNinjaが長いファイル名で失敗する場合があります。
 
 ```sh
 cd mobile
@@ -15,73 +13,21 @@ npm run check
 npm test
 ```
 
-| 環境 | 起動手順 |
-|---|---|
-| Android | Android Studio、JDK 17 以上、SDK Platform 36、Build Tools 36、NDK 27.1.12297006 を用意します。ANDROID_HOME を設定し、エミュレーターを起動するか USB デバッグを許可した端末を接続し、`npm run android` を実行します。 |
-| iOS | macOS で Xcode と CocoaPods を用意し、iPhone シミュレーターで `npm run ios` を実行します。実機の場合は Xcode の署名設定後に `npx expo run:ios --device` を使います。 |
+- Android は Android Studio、SDK Platform 36、Build Tools 36、NDK 27.1.12297006、JDK 17 以上を準備し、ANDROID_HOME を設定して端末またはエミュレーターで `npm run android` を実行します。
+- iOS は Mac に Xcode と CocoaPods を用意し、シミュレーターでは `npm run ios`、署名設定済みの実機では `npx expo run:ios --device` を実行します。OS のメディア操作はネイティブビルドで確認してください。
+- `npx expo export --platform android --platform ios` はJSと音源のバンドル確認用です。
 
-初回にネイティブプロジェクトが自動生成されます。動作確認の対象は Android 16（API 36）と iOS 18 以降です。最低対応バージョンは実機検証後に決めます。アプリ識別子は開発用の仮設定です。
+「＋ MP3を追加」で選んだファイルをアプリ専用領域にコピーします。曲名をタップすると再生します。ハートはお気に入りです。絞り込み中も再生順にはライブラリ全体を使います。再生位置を定期保存し、次の起動では自動再生せずに復帰します。アプリ削除でコピーと再生状態が消えます。原本を残してください。
 
-両方で「ライブラリ」に4曲が出ること、「お気に入り」で2曲に絞れること、Late Train Home を選ぶと下部が更新されることを確認してください。検索で該当曲がない場合は「条件をクリア」で戻れます。
+実機で確認する項目は、曲末の自動送り、1曲・全曲反復、画面ロック中の再生と一時停止、イヤホン着脱、着信中断、再起動時の位置復元、破損MP3の後に別の曲を選べることです。音源を読み込めないときは別の曲を選んでください。
 
-`npx expo export --platform android --platform ios` で両OSの JavaScript バンドルを検証できます。端末へのインストールと起動は別途確認します。
+## PC とスマホブラウザ
 
-## Web 版の準備（リポジトリ直下）
+リポジトリ直下で `npm start` を実行して http://127.0.0.1:5173 を開きます。テストは `node --test` です。単体HTMLは `node scripts/portable.js` で生成し、PCのブラウザで直接開けます。「＋ MP3を追加」で選んだ曲はページ内だけで再生し、サーバーに送信しません。再読み込み後は再選択が必要です。
 
-- [Node.js](https://nodejs.org/) 20 以上（`node -v` で確認）
-- Web ブラウザ（Chrome / Edge / Firefox / Safari）
+### 同じ自宅Wi-FiでiPhoneから試す
 
-依存パッケージはないので、`npm install` は不要です。
-
-## 起動手順
-
-```sh
-git clone https://github.com/TKWebSE/Spoootify.git
-cd Spoootify
-npm start
-```
-
-ターミナルに `Spoootify UI: http://127.0.0.1:5173/` と出たら、ブラウザでその URL を開きます。止めるときは `Ctrl + C` を押します。
-
-### PC 幅で表示する
-
-ブラウザのウィンドウ幅を 768px 以上にして開きます。左にサイドバーが出れば PC レイアウトです。
-
-### スマホ幅で表示する
-
-次のどちらかで確認します。
-
-1. **PC のブラウザで確認する。** 開発者ツールを開き（F12）、デバイス表示を切り替えます（Chrome / Edge は `Ctrl + Shift + M`）。幅 390px などのスマホサイズを選びます。画面下部にタブバーと再生バーが出ればスマホレイアウトです。
-2. **スマホ実機で確認する。** PC とスマホを同じ LAN につなぎ、PC で次のように起動します。スマホのブラウザで `http://<PC の IP アドレス>:5173/` を開きます。
-
-   ```sh
-   # macOS / Linux
-   HOST=0.0.0.0 npm start
-   # Windows (PowerShell)
-   $env:HOST="0.0.0.0"; npm start
-   ```
-
-   LAN 内のほかの端末からも見える状態になります。確認が終わったら止めてください。ファイアウォールの許可を求められることがあります。
-
-ポートを変えたいときは、環境変数 `PORT` で指定します（例: `PORT=8080 npm start`）。
-
-## テスト
-
-```sh
-npm test
-```
-
-Node 標準のテストランナー（`node --test`）で `test/` 以下を実行します。初期画面の描画、HTML エスケープ、PC・スマホ幅の設定、開発サーバーの配信を確認します。
-
-## ディレクトリ構成
-
-```
-index.html            初期画面の HTML
-src/main.js           ブラウザでの起動処理
-src/render.js         初期画面の描画（データ → HTML の純粋関数）
-src/sample-data.js    自作のサンプルデータ
-src/styles.css        スタイル（スマホ基本、768px 以上で PC レイアウト）
-scripts/serve.js      開発用の静的サーバー
-test/                 テスト
-docs/tech-decision.md 技術選定記録
-```
+1. Windows PCでNode.jsを使います。配布ZIPを展開し、Spoootify.html、phone.cjs、phone.cmd を同じフォルダに置きます。ソースから準備する場合は `node scripts/portable.js scripts/Spoootify.html` を実行します。
+2. PCとiPhoneを信頼できる同じ自宅Wi-Fiに接続して、PCで phone.cmd を起動します。
+3. 表示されたURLをiPhoneのSafariに入力します。ファイルを選ぶときはiPhoneの「ファイル」からMP3を選びます。PCから配信するのはプレイヤーのHTMLだけです。
+4. 終了時はPC側で Ctrl+C を押します。URLは起動ごとに変わります。外部へのポート公開は不要です。ブラウザ版のバックグラウンド動作はOS・ブラウザに依存します。
